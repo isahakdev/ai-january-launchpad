@@ -336,9 +336,9 @@ export default function Page() {
       {deadline && (
         <div className="overlay" onClick={()=>setDeadline(null)}>
           <div className="modal" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true">
+            <button type="button" className="close-x" aria-label={t.close} onClick={(e)=>{e.preventDefault();e.stopPropagation();setDeadline(null);}}>✕</button>
             <img src={deadline.image} alt="" />
             <div className="modalbody">
-              <button className="pill close" onClick={()=>setDeadline(null)}>{t.close} ✕</button>
               <span className="tag">{deadline.provider} · {deadline[lang].d}</span>
               <h2>{deadline[lang].t}</h2>
               <h3>{t.what}</h3><p>{deadline[lang].what}</p>
@@ -353,7 +353,7 @@ export default function Page() {
           <div className="modal" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true">
             <img src={story.image} alt="" />
             <div className="modalbody">
-              <button className="pill close" onClick={()=>setStory(null)}>{t.close} ✕</button>
+              <button type="button" className="close-x" aria-label={t.close} onClick={(e)=>{e.preventDefault();e.stopPropagation();setStory(null);}}>✕</button>
               <span className="tag">{t.cats[story.cat]}</span>
               <h2>{story[lang].t}</h2><p>{story[lang].b}</p>
               <p><small>{t.source}: AI Morning Brief / ToolSift / Tensorplay — 31 December 2026</small></p>
